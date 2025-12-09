@@ -1,0 +1,69 @@
+﻿<Page x:Class="WpfApp5.Pages.HRAgentManagement"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="#F5F7FA">
+
+    <Grid Margin="20">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- TITLE -->
+        <StackPanel>
+            <TextBlock Text="HR Agent Management"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Foreground="#0D47A1"/>
+
+            <TextBlock 
+                       Margin="0 10 0 20"
+                       FontSize="14"
+                       Foreground="#444"/>
+        </StackPanel>
+
+        <!-- TABLE SECTION -->
+        <Border Grid.Row="1"
+                Background="White"
+                CornerRadius="10"
+                Padding="15"
+                Effect="{DynamicResource Shadow}">
+
+            <DockPanel>
+
+                <!-- ADD BUTTON -->
+                <Button Content="Add Agent"
+                        Background="#1E88E5"
+                        Foreground="White"
+                        Padding="15 5"
+                        Width="120"
+                        DockPanel.Dock="Top"
+                        HorizontalAlignment="Left"
+                        BorderThickness="0"
+                        Margin="0 0 0 15"
+                        Cursor="Hand"/>
+
+                <!-- DATAGRID -->
+                <DataGrid AutoGenerateColumns="False"
+                          RowHeight="35"
+                          HeadersVisibility="Column"
+                          FontSize="14"
+                          CanUserAddRows="False"
+                          GridLinesVisibility="None">
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Agent ID" Width="100" Binding="{Binding AgentID}"/>
+                        <DataGridTextColumn Header="Full Name" Width="200" Binding="{Binding Name}"/>
+                        <DataGridTextColumn Header="Status" Width="120" Binding="{Binding Status}"/>
+                        <DataGridTextColumn Header="Salary Grade" Width="150" Binding="{Binding SalaryGrade}"/>
+                        <DataGridTextColumn Header="Contact" Width="150" Binding="{Binding Contact}"/>
+                    </DataGrid.Columns>
+
+                </DataGrid>
+
+            </DockPanel>
+        </Border>
+
+    </Grid>
+</Page>
